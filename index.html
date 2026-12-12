@@ -51,15 +51,18 @@
   /* 번호: 명함 뒷면과 같은 3×5칸 숫자 */
   .tel { display: flex; flex-direction: column; gap: 12px; }
   .tel svg { width: 100%; height: auto; display: block; }
+  .tel .call { display: block; }
   .tel .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .tel .plain { font-family: var(--stat-face); font-size: 15px; letter-spacing: .06em; color: var(--ink-soft); user-select: all; }
+  .tel .plain { font-family: var(--stat-face); font-size: 15px; letter-spacing: .06em; color: var(--ink-soft); user-select: all; white-space: nowrap; flex-shrink: 0; }
+  /* 번호는 큰 숫자로 한 번만. 작은 글자는 복사용으로 숨겨 두고, 복사가 끝내 안 될 때만 꺼내 길게 눌러 복사하게 함 */
+  .tel .plain.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tel button {
     font: inherit; font-family: var(--stat-face); font-size: 13px;
     color: var(--ink); background: transparent; border: 1px solid var(--ink-faint);
-    padding: 8px 14px; cursor: pointer;
+    padding: 8px 14px; cursor: pointer; margin-left: auto;
   }
   .tel button:hover { border-color: var(--ink); }
-  .tel button:focus-visible, .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .tel button:focus-visible, .tel .call:focus-visible, .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--edge); }
   .links a {
@@ -83,9 +86,9 @@
   </header>
 
   <section class="tel" aria-label="전화번호">
-    <svg id="digits" role="img" aria-label="010-9947-6929"></svg>
+    <a class="call" href="tel:010-9947-6929" aria-label="010-9947-6929 전화 걸기"><svg id="digits" aria-hidden="true"></svg></a>
     <div class="row">
-      <span class="plain" id="plain">010-9947-6929</span>
+      <span class="plain hide" id="plain" aria-hidden="true">010-9947-6929</span>
       <button type="button" id="copy">번호 복사</button>
     </div>
   </section>
@@ -125,8 +128,12 @@
         setTimeout(function () { btn.textContent = "번호 복사"; }, 2200);
       }
       function select() {
+        // 클립보드 API가 막힌 앱 안 브라우저: 숨긴 번호를 선택해 옛 방식으로 복사, 그것도 안 되면 번호를 꺼내 보여 줌
         var r = document.createRange(); r.selectNodeContents(plain);
-        var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+        if (ok) s.removeAllRanges(); else plain.classList.remove("hide");
+        done(ok);
       }
       try { navigator.clipboard.writeText(PHONE).then(function () { done(true); }, select); } catch (e) { select(); }
     });
