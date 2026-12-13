@@ -1,0 +1,13 @@
+{
+  "name": "jinofbk.com 첫 페이지와 작업실",
+  "scene": "명함의 주소나 QR 을 폰으로 찍고 처음 들어온다. 이 사람이 누구인지 보고, 전화를 걸거나 만든 것을 보러 간다.",
+  "ref": [],
+  "code": ["index.html", "lab/index.html"],
+  "pages": [
+    { "name": "첫페이지", "url": "https://jinofbk.com/", "dist": "." },
+    { "name": "작업실", "url": "https://jinofbk.com/lab/", "dist": "lab" }
+  ],
+  "skip": [
+    { "sel": "h1", "kinds": ["글자 크기", "굵기", "글자 꾸미기"], "why": "명함과 맞춘 이름·제목. 소개 페이지 예외" }
+  ]
+}

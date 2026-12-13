@@ -16,6 +16,7 @@
     --paper: #0e0e0d;
     --ink: #ecebe6;
     --ink-soft: #a9a8a2;
+    --ink-dim: #8a8984;   /* 작은 글자의 가장 흐린 색(명암 4.5:1 이상). 더 흐린 faint 는 선에만 */
     --ink-faint: #6b6a66;
     --edge: #262624;
     --press-dark: rgba(0, 0, 0, .95);
@@ -34,7 +35,7 @@
   }
   .page { max-width: 880px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
 
-  .back { font-family: var(--stat-face); font-size: 13px; color: var(--ink-faint); text-decoration: none; }
+  .back { align-self: flex-start; display: flex; align-items: center; min-height: 44px; margin-block: -12px; font-family: var(--stat-face); font-size: 13px; color: var(--ink-dim); text-decoration: none; }
   .back:hover { color: var(--ink); }
   .back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   .who { display: flex; flex-direction: column; gap: 12px; }
@@ -45,14 +46,14 @@
   }
   .who p { margin: 0; color: var(--ink-soft); word-break: keep-all; }
 
-  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 28px 20px; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 32px 16px; }
   .cards li { display: flex; flex-direction: column; gap: 6px; }
   .shot { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 8px; }
   .shot.soon {
     display: grid; place-items: center; box-sizing: border-box; border: 1px dashed var(--ink-faint);
-    font-family: var(--stat-face); font-size: 13px; color: var(--ink-faint);
+    font-family: var(--stat-face); font-size: 13px; color: var(--ink-dim);
   }
-  .cards b { font-size: 18px; font-weight: 500; }
+  .cards b { font-size: 16px; font-weight: 500; }
   .cards span:not(.shot) { font-size: 14px; color: var(--ink-soft); word-break: keep-all; }
   .cards .nb { white-space: nowrap; }
 </style>

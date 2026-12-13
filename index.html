@@ -16,6 +16,7 @@
     --paper: #0e0e0d;
     --ink: #ecebe6;
     --ink-soft: #a9a8a2;
+    --ink-dim: #8a8984;   /* 작은 글자의 가장 흐린 색(명암 4.5:1 이상). 더 흐린 faint 는 선에만 */
     --ink-faint: #6b6a66;
     --edge: #262624;
     --press-dark: rgba(0, 0, 0, .95);
@@ -39,8 +40,8 @@
   /* 얼굴: 흑백, 아래쪽이 종이색으로 스며들고 이름이 그 위에 걸침 */
   .face { position: relative; margin: 0 0 -116px; }
   .face img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .face::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to bottom, rgba(14, 14, 13, 0), var(--paper) 88%); }
-  .who { position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .face::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(to bottom, transparent, var(--paper) 88%); }
+  .who { position: relative; display: flex; flex-direction: column; gap: 12px; }
   .who h1 {
     margin: 0; font-family: var(--name-face); font-weight: 900;
     font-size: 40px; letter-spacing: .5em; line-height: 1.2;
@@ -49,17 +50,17 @@
   .who p { margin: 0; color: var(--ink-soft); word-break: keep-all; }
 
   /* 번호: 명함 뒷면과 같은 3×5칸 숫자 */
-  .tel { display: flex; flex-direction: column; gap: 12px; }
+  .tel { display: flex; flex-direction: column; gap: 6px; }
   .tel svg { width: 100%; height: auto; display: block; }
-  .tel .call { display: block; }
+  .tel .call { display: block; padding-block: 6px; color: var(--ink); }
   .tel .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .tel .plain { font-family: var(--stat-face); font-size: 15px; letter-spacing: .06em; color: var(--ink-soft); user-select: all; white-space: nowrap; flex-shrink: 0; }
+  .tel .plain { font-family: var(--stat-face); font-size: 16px; color: var(--ink-soft); user-select: all; white-space: nowrap; flex-shrink: 0; }
   /* 번호는 큰 숫자로 한 번만. 작은 글자는 복사용으로 숨겨 두고, 복사가 끝내 안 될 때만 꺼내 길게 눌러 복사하게 함 */
   .tel .plain.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tel button {
     font: inherit; font-family: var(--stat-face); font-size: 13px;
     color: var(--ink); background: transparent; border: 1px solid var(--ink-faint);
-    padding: 8px 14px; cursor: pointer; margin-left: auto;
+    min-height: 44px; padding: 8px 16px; cursor: pointer; margin-left: auto;
   }
   .tel button:hover { border-color: var(--ink); }
   .tel button:focus-visible, .tel .call:focus-visible, .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -67,12 +68,12 @@
   .links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--edge); }
   .links a {
     display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px;
-    padding: 18px 2px; border-bottom: 1px solid var(--edge);
+    padding: 16px 2px; border-bottom: 1px solid var(--edge);
     color: var(--ink); text-decoration: none;
   }
-  .links .what { font-size: 18px; font-weight: 500; }
-  .links .where { grid-column: 1; font-family: var(--stat-face); font-size: 13px; color: var(--ink-faint); min-width: 0; overflow-wrap: anywhere; }
-  .links .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--stat-face); color: var(--ink-faint); transition: transform .15s, color .15s; }
+  .links .what { font-size: 20px; font-weight: 500; }
+  .links .where { grid-column: 1; font-family: var(--stat-face); font-size: 13px; color: var(--ink-dim); min-width: 0; overflow-wrap: anywhere; }
+  .links .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--stat-face); color: var(--ink-dim); transition: transform .15s, color .15s; }
   .links a:hover .go { color: var(--ink); transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) { .links .go { transition: none; } }
 </style>
@@ -121,7 +122,7 @@
     var svg = document.getElementById("digits");
     svg.setAttribute("viewBox", "0 0 " + x + " 5");
     svg.setAttribute("shape-rendering", "crispEdges");
-    svg.innerHTML = '<path fill="#ecebe6" d="' + d + '"/>';
+    svg.innerHTML = '<path fill="currentColor" d="' + d + '"/>';
 
     var btn = document.getElementById("copy"), plain = document.getElementById("plain");
     btn.addEventListener("click", function () {
