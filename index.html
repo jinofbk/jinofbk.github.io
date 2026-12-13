@@ -23,7 +23,7 @@
     --press-light: rgba(255, 255, 255, .09);
     --name-face: "Noto Serif KR", "Nanum Myeongjo", "Batang", serif;
     --body-face: "IBM Plex Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
-    --stat-face: "IBM Plex Mono", "D2Coding", Consolas, monospace;
+    --stat-face: "IBM Plex Mono", "D2Coding", Consolas, monospace;   /* 주소에만. 한글이 없는 글꼴이라 한글에 쓰면 기기마다 다른 글자로 나옴 */
   }
   html, body { height: 100%; margin: 0; }
   html { background: var(--paper); }
@@ -54,11 +54,11 @@
   .tel svg { width: 100%; height: auto; display: block; }
   .tel .call { display: block; padding-block: 6px; color: var(--ink); }
   .tel .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .tel .plain { font-family: var(--stat-face); font-size: 16px; color: var(--ink-soft); user-select: all; white-space: nowrap; flex-shrink: 0; }
+  .tel .plain { font-variant-numeric: tabular-nums; font-size: 16px; color: var(--ink-soft); user-select: all; white-space: nowrap; flex-shrink: 0; }
   /* 번호는 큰 숫자로 한 번만. 작은 글자는 복사용으로 숨겨 두고, 복사가 끝내 안 될 때만 꺼내 길게 눌러 복사하게 함 */
   .tel .plain.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tel button {
-    font: inherit; font-family: var(--stat-face); font-size: 13px;
+    font: inherit; font-size: 14px;
     color: var(--ink); background: transparent; border: 1px solid var(--ink-faint);
     min-height: 44px; padding: 8px 16px; cursor: pointer; margin-left: auto;
   }
@@ -73,7 +73,7 @@
   }
   .links .what { font-size: 20px; font-weight: 500; }
   .links .where { grid-column: 1; font-family: var(--stat-face); font-size: 13px; color: var(--ink-dim); min-width: 0; overflow-wrap: anywhere; }
-  .links .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-family: var(--stat-face); color: var(--ink-dim); transition: transform .15s, color .15s; }
+  .links .go { grid-row: 1 / span 2; grid-column: 2; align-self: center; color: var(--ink-dim); transition: transform .15s, color .15s; }
   .links a:hover .go { color: var(--ink); transform: translateX(4px); }
   @media (prefers-reduced-motion: reduce) { .links .go { transition: none; } }
 </style>
